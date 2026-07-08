@@ -1,0 +1,162 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Donation Management System - Distribution</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon" style="background:#2E7D32; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; border:3px solid #FFC107;">
+                    🍽️
+                </div>
+                <h1>Food Donation Management System</h1>
+            </div>
+        </div>
+        <!-- Navigation Bar -->
+        <nav>
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="donation.html">📝 Donations</a></li>
+                <li><a href="distribution.html" class="active">📦 Distribution</a></li>
+                <li><a href="admin.html">📊 Admin Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+        <section class="distribution-section">
+            <h2>📦 Distribution Management</h2>
+
+            <!-- Distribution Form -->
+            <form id="distributionForm" onsubmit="return validateDistributionForm()">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="distributionID">🆔 Distribution ID:</label>
+                        <input type="text" id="distributionID" name="distributionID" placeholder="Enter Distribution ID" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="recipientName">👤 Recipient Name:</label>
+                        <input type="text" id="recipientName" name="recipientName" placeholder="Enter Recipient Name" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="location">📍 Location:</label>
+                        <input type="text" id="location" name="location" placeholder="Enter Location" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="foodTypeDist">🍽️ Food Type:</label>
+                        <input type="text" id="foodTypeDist" name="foodTypeDist" placeholder="Enter Food Type" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="quantityDist">⚖️ Quantity (kg):</label>
+                        <input type="number" id="quantityDist" name="quantityDist" placeholder="Enter Quantity" min="0.1" step="0.1" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="distributionDate">📅 Distribution Date:</label>
+                        <input type="date" id="distributionDate" name="distributionDate" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="deliveredBy">🚚 Delivered By:</label>
+                    <input type="text" id="deliveredBy" name="deliveredBy" placeholder="Enter Staff Name" required>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">🔄 Update</button>
+                </div>
+            </form>
+
+            <div id="distributionMessage" class="message-box"></div>
+
+            <!-- Distribution Records Table -->
+            <section class="records-section">
+                <h3>📋 Distribution Records</h3>
+                <div class="table-responsive">
+                    <table id="distributionTable">
+                        <thead>
+                            <tr>
+                                <th>🆔 ID</th>
+                                <th>👤 Recipient Name</th>
+                                <th>📍 Location</th>
+                                <th>🍽️ Food Type</th>
+                                <th>⚖️ Quantity (kg)</th>
+                                <th>📅 Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="distributionBody">
+                            <tr>
+                                <td>1</td>
+                                <td>🏠 Family A</td>
+                                <td>🌆 Durban</td>
+                                <td>🍚 Rice</td>
+                                <td>25</td>
+                                <td>20/05/2026</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>🏠 Family B</td>
+                                <td>🌆 Umlazi</td>
+                                <td>🌽 Maize Meal</td>
+                                <td>30</td>
+                                <td>21/05/2026</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>🏫 Child Care Center</td>
+                                <td>🌆 Durban</td>
+                                <td>🥗 Mixed Food</td>
+                                <td>40</td>
+                                <td>22/05/2026</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>🏥 Elderly Home</td>
+                                <td>🌆 Pietown</td>
+                                <td>🫘 Beans</td>
+                                <td>20</td>
+                                <td>23/05/2026</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" onclick="generateDistributionReport()">📊 Generate Report</button>
+                    <button class="btn btn-secondary" onclick="manageUsers()">👥 Manage Users</button>
+                    <button class="btn btn-danger" onclick="logout()">🚪 Logout</button>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <p><strong>📧 Email:</strong> info@fooddonation.co.za</p>
+                <p><strong>📞 Phone:</strong> 031 123 4567</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 Food Donation Management System. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

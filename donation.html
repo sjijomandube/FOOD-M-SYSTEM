@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Donation Management System - Donation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Header Section -->
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <div class="logo-icon" style="background:#2E7D32; color:white; width:60px; height:60px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:30px; border:3px solid #FFC107;">
+                    🍽️
+                </div>
+                <h1>Food Donation Management System</h1>
+            </div>
+        </div>
+        <!-- Navigation Bar -->
+        <nav>
+            <ul>
+                <li><a href="index.html">🏠 Home</a></li>
+                <li><a href="donation.html" class="active">📝 Donations</a></li>
+                <li><a href="distribution.html">📦 Distribution</a></li>
+                <li><a href="admin.html">📊 Admin Dashboard</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Main Section -->
+    <main>
+        <section class="donation-section">
+            <h2>🍲 Donate Food</h2>
+            <p class="section-description">Fill in the form below to donate food and help those in need.</p>
+
+            <!-- Donation Form -->
+            <form id="donationForm" onsubmit="return validateDonationForm()">
+                <div class="form-group">
+                    <label for="donationID">🆔 Donation ID:</label>
+                    <input type="text" id="donationID" name="donationID" placeholder="Enter Donation ID" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="donorName">👤 Donor Name:</label>
+                    <input type="text" id="donorName" name="donorName" placeholder="Enter Donor Name" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="contactNumber">📞 Contact Number:</label>
+                    <input type="text" id="contactNumber" name="contactNumber" placeholder="Enter Contact Number" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="foodType">🍽️ Food Type:</label>
+                    <input type="text" id="foodType" name="foodType" placeholder="Enter Food Type" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="quantity">⚖️ Quantity (kg):</label>
+                    <input type="number" id="quantity" name="quantity" placeholder="Enter Quantity" min="0.1" step="0.1" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="donationDate">📅 Donation Date:</label>
+                    <input type="date" id="donationDate" name="donationDate" required>
+                </div>
+
+                <!-- Radio Buttons for Food Category -->
+                <div class="form-group">
+                    <label>🏷️ Food Category:</label>
+                    <div class="radio-group">
+                        <input type="radio" id="perishable" name="foodCategory" value="Perishable" checked>
+                        <label for="perishable">🥬 Perishable</label>
+                        <input type="radio" id="nonPerishable" name="foodCategory" value="Non-Perishable">
+                        <label for="nonPerishable">🥫 Non-Perishable</label>
+                    </div>
+                </div>
+
+                <!-- Checkboxes for Food Condition -->
+                <div class="form-group">
+                    <label>📦 Food Condition:</label>
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="fresh" name="foodCondition" value="Fresh">
+                        <label for="fresh">🌿 Fresh</label>
+                        <input type="checkbox" id="frozen" name="foodCondition" value="Frozen">
+                        <label for="frozen">❄️ Frozen</label>
+                        <input type="checkbox" id="canned" name="foodCondition" value="Canned">
+                        <label for="canned">🥫 Canned</label>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn btn-primary">💾 Save Donation</button>
+                    <button type="button" class="btn btn-secondary" onclick="clearDonationForm()">🗑️ Clear</button>
+                </div>
+            </form>
+
+            <div id="donationMessage" class="message-box"></div>
+        </section>
+    </main>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <p><strong>📧 Email:</strong> info@fooddonation.co.za</p>
+                <p><strong>📞 Phone:</strong> 031 123 4567</p>
+            </div>
+            <div class="footer-copy">
+                <p>&copy; 2026 Food Donation Management System. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
